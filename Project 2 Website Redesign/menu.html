@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+<meta charset="UTF-8">
         <meta name ="viewport" content="width=device-width, initial-scale=1.0">
         <title>Lemon Grove Cafe</title>
         <link rel="stylesheet" href="style.css">
-    </head>
+    <style>
+.full-menu .menu-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;}
+.full-menu .menu-section {border:1px solid #ddd;border-top:4px solid #285b36;border-radius:10px;padding:20px;background:#fff;color:#252525;}
+.full-menu .menu-section h2 {margin:0 0 12px;color:#285b36;}
+.menu-list {list-style:none;padding:0;margin:0;}
+.menu-item {padding:10px 0;border-bottom:1px solid #eee;}
+.menu-line {display:flex;justify-content:space-between;gap:12px;}
+.menu-line strong {white-space:nowrap;color:#285b36;}
+.menu-item small,.menu-note {color:#555;line-height:1.5;}
+.menu-controls {display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end;}
+.menu-controls label {display:grid;gap:5px;}
+.menu-controls input,.menu-controls select,.menu-controls button {padding:10px;font:inherit;}
+.menu-controls p {flex-basis:100%;margin:0;}
+.full-menu [hidden] {display:none !important;}
+@media(max-width:700px){.full-menu .menu-grid {grid-template-columns:1fr;}}
+</style>
+</head>
 
     <body>
         <header>
@@ -25,63 +42,357 @@
             <div class="stripe green"></div>
         </div>
 
-        <main class ="page-sec">
-            <h1>Menu</h1>
-            <p>Mexican, Greek, and American dishes, served all day.</p>
-
-            <section id="special">
-                <div class="special">
-                    <p class="price">$15.95</p>
-                    <h3>Senior Entrees</h3>
-                    <p>Available for seniors 55 and older.</p>
-                    <ul>
-                        <li>Meatload</li>
-                        <li>Tilapia</li>
-                        <li>Liver and Onions</li>
-                        <li>Country Fried Steak</li>
-                        <li>Fish and Chips</li>
-                    </ul>
-                    <p>Each comes with a side of mash potatoes,soup or salad and garlic bread.</p>
-                </div>
-
-                <div class="break-special">
-                    <p class="price">$13.95</p>
-                    <h3>Breakfast Specials</h3>
-                    <p>Served all day.</p>
-                    <ul>
-                        <li>Chorizo and Egg</li>
-                        <li>Seafood Omelete</li>
-                        <li>Gravy Special</li>
-                        <li>and more!</li>
-                    </ul>
-                </div>
-            </section>
-
-            <div class="card-row">
-                <div class="m-card">
-                    <h3>Mexican Dishes</h3>
-                    <ul>
-                        <li>#Mexican Dish and Price</li>
-                        <li>#Mexican Dish and Price</li>
-                    </ul>
-                </div>
-                <div class="g-card">
-                    <h3>Greek Dishes</h3>
-                    <ul>
-                        <li>#Greek Dish and Price</li>
-                        <li>#Greek Dish and Price</li>
-                    </ul>
-                </div>
-                <div class="a-card">
-                    <h3>American Dishes</h3>
-                    <ul>
-                        <li>#American Dish and Price</li>
-                        <li>#American Dish and Price</li>
-                    </ul>
-                </div>
-            </div>
-            <a class ="cta-btn" href ="LemonGroveCafeMenu.pdf">Download the Full Menu(PDF)</a>
-        </main>
+        <main class="page-sec full-menu">
+<h1>Menu</h1>
+<p>American, Greek and Mexican cuisine.</p>
+<p>Prices transcribed from the supplied menu; confirm current prices with the cafe.</p>
+<div id="special" class="menu-grid">
+<section class="menu-section" data-category="Breakfast">
+<h2>Specialty Omelettes (4 Eggs)</h2>
+<p class="menu-note">Served with country potatoes, hash browns or fruit and choice of toast, English muffin, biscuit or pancakes. Greek or Mexican style available. Add cheese or substitute egg whites for $1.00.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Family Omelette</span><strong>$17.95</strong></div><small>Ham, bacon, mushrooms, tomatoes, onions, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Denver Omelette</span><strong>$16.95</strong></div><small>Ham, bell pepper, onions, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Chorizo Omelette</span><strong>$16.95</strong></div><small>Chorizo, green chile, onions, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Spanish Omelette</span><strong>$15.95</strong></div><small>Cheese and homemade Spanish sauce.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Green Chile Omelette</span><strong>$15.95</strong></div><small>Green chile, onions, tomatoes, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Ham or Bacon Cheese Omelette</span><strong>$16.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Farmers Omelette</span><strong>$16.95</strong></div><small>Sausage, bacon, tomatoes, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Mixed Cheese Omelette</span><strong>$14.25</strong></div><small>Assorted cheese.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Mushroom Omelette</span><strong>$15.95</strong></div><small>Mushrooms, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>California Omelette</span><strong>$16.95</strong></div><small>Avocado, bacon, tomatoes, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Veggie Omelette</span><strong>$16.95</strong></div><small>Broccoli, bell peppers, tomatoes, onions, mushroom, jack and cheddar, avocado.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Greek Spinach Omelette</span><strong>$16.95</strong></div><small>Spinach, green onions and feta.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Greek Omelette</span><strong>$16.95</strong></div><small>Gyros, tomatoes, onions, feta and tzatziki.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Village Omelette</span><strong>$16.95</strong></div><small>Sausage, feta, tomatoes and onions.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Breakfast">
+<h2>Egg Dishes</h2>
+<p class="menu-note">Choice of country potatoes, hash browns or fruit and toast, English muffin, biscuit or pancakes. Greek or Mexican style available; add cheese $1.00.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Two Eggs</span><strong>$11.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Ham and Eggs</span><strong>$15.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Corn Beef Hash</span><strong>$15.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Gyros and Eggs</span><strong>$15.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Sausage, 2 Eggs, Biscuits/Gravy</span><strong>$15.95</strong></div><small>No sides.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Ribeye Steak and Eggs</span><strong>$18.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Portuguese Sausage and Eggs</span><strong>$16.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Sausage and Eggs</span><strong>$15.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Bacon and Eggs</span><strong>$15.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Eggs Benedict</span><strong>$16.25</strong></div><small>Potatoes or fruit side only.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Eggs Florentine</span><strong>$16.25</strong></div><small>Potatoes or fruit side only.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Country Fried Steak and Eggs</span><strong>$16.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Souvlaki and Eggs</span><strong>$16.25</strong></div><small>Tomatoes, feta and pita.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Breakfast">
+<h2>Egg Skillets</h2>
+<p class="menu-note">Potatoes topped with two eggs, English muffin or toast. Substitute pancakes $1.00 extra.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>#1 Egg Skillet</span><strong>$17.95</strong></div><small>Bacon, onion, ham, tomatoes, mushrooms, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>#2 Egg Skillet</span><strong>$16.95</strong></div><small>Bacon, onion, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>#3 Egg Skillet</span><strong>$16.95</strong></div><small>Italian sausage, bell peppers, mushroom, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>#4 Egg Skillet</span><strong>$16.95</strong></div><small>Green chiles, onion, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>#5 Egg Skillet</span><strong>$16.95</strong></div><small>Bacon, green chiles, onion, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>#6 Egg Skillet</span><strong>$16.95</strong></div><small>Ham, mushroom, jack and cheddar.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Breakfast">
+<h2>Frittatas</h2>
+<p class="menu-note">Country potatoes, hash browns or fruit and toast, English muffin or biscuit. Substitute pancakes $1.00 extra.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Chorizo Frittata</span><strong>$16.95</strong></div><small>Chorizo, onions, green chiles, sour cream, jack and cheddar.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Veggie Frittata</span><strong>$16.95</strong></div><small>Mushroom, onions, tomatoes, bell pepper, jack and cheddar.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Breakfast">
+<h2>Mexican Style Breakfast</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Huevos Rancheros</span><strong>$13.25</strong></div><small>Corn tortillas, two eggs, Spanish sauce, cheese and beans.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Fajitas and Eggs</span><strong>$16.25</strong></div><small>Beans and tortillas.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Carne Asada and Eggs</span><strong>$16.95</strong></div><small>Beans and tortillas.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Machaca</span><strong>$15.95</strong></div><small>Shredded chicken, bell peppers, onions, cheese, beans and tortillas.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Beef Machaca</span><strong>$16.95</strong></div><small>Shredded beef, bell peppers, onions, cheese, beans and tortillas.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Breakfast Burrito</span><strong>$9.95</strong></div><small>Scrambled eggs, potatoes, cheese and choice of ham, bacon, sausage or chorizo.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Breakfast">
+<h2>Sweet Griddle Delights</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>French Toast Special</span><strong>$14.95</strong></div><small>Two eggs, two bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>French Toast</span><strong>$11.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Waffle Special</span><strong>$14.95</strong></div><small>Two eggs and two bacon strips or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Waffle</span><strong>$11.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Add Seasonal Strawberries or Bananas</span><strong>$2.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Pancake Special</span><strong>$14.25</strong></div><small>Two pancakes, two eggs, two bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Short Stack</span><strong>$9.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Full Stack</span><strong>$11.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Pancakes Deluxe Special</span><strong>$16.75</strong></div><small>Blueberry or banana with nuts pancakes, two eggs, two bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Blueberry or Banana with Nuts Pancakes</span><strong>$11.25</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Appetizers">
+<h2>Appetizers</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Beef Nachos Supreme</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Nachos Supreme</span><strong>$8.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chips and Jalapeno Sauce</span><strong>$6.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chips and Salsa</span><strong>$4.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Greek Combo Appetizer</span><strong>$13.25</strong></div><small>Falafel, hummus and spanakopita.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Hummus and Pita</span><strong>$10.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Spanakopita</span><strong>$11.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Soups &amp; Salads">
+<h2>Soups</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Cup of Soup</span><strong>$4.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Bowl of Soup</span><strong>$5.50</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Soups &amp; Salads">
+<h2>Salads</h2>
+<p class="menu-note">Served with pita bread except where noted.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Chef Salad</span><strong>$15.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Cobb Salad</span><strong>$16.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Caesar Salad</span><strong>$16.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Breast Greek Salad</span><strong>$16.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Albacore Tuna Salad</span><strong>$16.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Breast Salad</span><strong>$16.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Dinner Salad</span><strong>$4.99</strong></div><small>Pita bread not included.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Gyro Salad</span><strong>$16.75</strong></div><small>Strips of gyro meat.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Greek Salad</span><strong>$15.75</strong></div><small>Mixed greens, tomatoes, cucumbers, bell peppers, onions, Greek olives and feta.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Small Greek Salad</span><strong>$12.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken and Gyro Greek Salad</span><strong>$16.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Kabob Greek Salad</span><strong>$16.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Soup &amp; Small Greek Salad</span><strong>$14.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Caesar Salad</span><strong>$12.95</strong></div><small>Romaine, Caesar dressing, garlic croutons and parmesan.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Greek Delights">
+<h2>Greek Delights</h2>
+<p class="menu-note">Served with Greek salad, rice pilaf, hot pita bread and tzatziki sauce.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Chicken Souvlaki</span><strong>$17.95</strong></div><small>Two skewers charbroiled.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Spanakopita (Vegetarian)</span><strong>$16.25</strong></div><small>Spinach, feta and egg baked in filo dough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Souvlaki &amp; Spanakopita</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Gyro and Chicken</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Spanakopita and Falafel</span><strong>$17.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Gyro Plate</span><strong>$17.25</strong></div><small>Cooked on a rotisserie.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Falafel Plate</span><strong>$16.25</strong></div><small>Vegetarian garbanzo bean patties with herbs and spices.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/2 Lemon Broiled Chicken</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>1/4 Chicken and Spanakopita</span><strong>$17.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Gyro and Spanakopita</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Greek Combo Plate</span><strong>$19.95</strong></div><small>Chicken souvlaki, spanakopita and sliced gyro.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Greek Delights">
+<h2>Greek Side Orders</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Side of Feta</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Pita Bread</span><strong>$2.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Greek Olives</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Scoop of Hummus</span><strong>$3.25</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Mexican Food">
+<h2>Tostadas and Tacos</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Tostada Supreme</span><strong>$15.25</strong></div><small>Shredded beef or chicken.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Grilled Chicken Tostada</span><strong>$16.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Taco Salad</span><strong>$15.25</strong></div><small>Shredded beef or chicken.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Shredded Beef or Chicken Tacos (3)</span><strong>$10.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Carne Asada Tacos (3)</span><strong>$11.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Asada Tacos (3)</span><strong>$10.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Fish Tacos (3)</span><strong>$10.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Mexican Food">
+<h2>Burritos</h2>
+<p class="menu-note">Topped with homemade enchilada sauce, cheese, avocado and sour cream.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Carne Asada Burrito</span><strong>$11.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Shredded Beef or Chicken Burrito</span><strong>$10.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Veggie Burrito</span><strong>$9.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Asada Burrito</span><strong>$10.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Bean and Cheese Burrito</span><strong>$8.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Shrimp Burrito</span><strong>$11.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Mexican Food">
+<h2>Plates</h2>
+<p class="menu-note">Served with rice and beans, homemade enchilada sauce, cheese, avocado and sour cream.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Beef or Chicken Enchiladas Plate</span><strong>$17.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Fajitas Plate</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Fish Taco Plate</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Shrimp Enchiladas Plate</span><strong>$18.25</strong></div><small>Homemade jalapeno sauce.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Beef or Chicken Taco Plate</span><strong>$17.75</strong></div><small>Chicken asada or shredded beef or chicken.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Beef or Chicken Burrito Plate</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Asada Burrito Plate</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Carne Asada Burrito Plate</span><strong>$18.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Shrimp Burrito Plate</span><strong>$18.25</strong></div><small>Homemade jalapeno sauce.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Carne Asada Taco Plate</span><strong>$17.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="American Food">
+<h2>Entrees</h2>
+<p class="menu-note">Served with soup or salad, rice pilaf, French fries or mashed potatoes and gravy.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Pork Chops Entree</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>BBQ Chicken Breast Entree</span><strong>$17.95</strong></div><small>BBQ sauce.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/2 Barbecued Chicken</span><strong>$17.95</strong></div><small>BBQ sauce.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Charbroiled Chicken Breast</span><strong>$17.95</strong></div><small>Boneless and skinless.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Jumbo Shrimp Deep Fried</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Country Fried Steak Entree</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Meatloaf with Mashed Potatoes</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Liver and Grilled Onions</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Ribeye Steak</span><strong>$19.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Fish and Chips Entree</span><strong>$17.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Tilapia Fish</span><strong>$17.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="American Food">
+<h2>Sandwiches</h2>
+<p class="menu-note">Add French fries or cup of soup for $3.25.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Gyros on Pita</span><strong>$9.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Kabob Sandwich</span><strong>$9.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Cod Fish Sandwich</span><strong>$8.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>9-inch Philly Chicken and Cheese</span><strong>$9.95</strong></div><small>French roll.</small></li>
+<li class="menu-item"><div class="menu-line"><span>9-inch Chicken Breast Sandwich</span><strong>$10.95</strong></div><small>French roll.</small></li>
+<li class="menu-item"><div class="menu-line"><span>9-inch Philly Steak and Cheese</span><strong>$10.95</strong></div><small>Grilled onions, bell peppers and mushrooms.</small></li>
+<li class="menu-item"><div class="menu-line"><span>The Ultimate Club Sandwich</span><strong>$10.75</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Turkey Melt Sandwich</span><strong>$8.95</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>BLT with Avocado</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Bacon, Lettuce and Tomato</span><strong>$8.25</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Falafel Sandwich (Vegetarian)</span><strong>$8.45</strong></div><small>Pita bread.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Cold Ham and Cheese</span><strong>$9.95</strong></div><small>French roll.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Grilled Ham and Cheese</span><strong>$8.45</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Grilled Cheese Sandwich</span><strong>$6.25</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Albacore Tuna Sandwich</span><strong>$9.95</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Tuna Melt Sandwich</span><strong>$9.95</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Turkey Breast Sandwich</span><strong>$8.95</strong></div><small>Sourdough.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Reuben Sandwich</span><strong>$9.25</strong></div><small>Corned beef, rye, sauerkraut, cheese and thousand island dressing.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="American Food">
+<h2>Charbroiled &amp; Burgers</h2>
+<p class="menu-note">Add French fries or cup of soup for $3.25.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>1/4 Hamburger</span><strong>$6.95</strong></div><small>Add cheese $0.75.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/3 Hamburger</span><strong>$7.95</strong></div><small>Add cheese $0.75.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/3 Bacon Cheese Burger</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Patty Melt on Rye Bread</span><strong>$8.75</strong></div><small>Melted cheese and grilled onions.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/4 Gyro Burger</span><strong>$8.95</strong></div><small>Add cheese $0.75.</small></li>
+<li class="menu-item"><div class="menu-line"><span>1/4 Gyro Bacon Burger</span><strong>$9.95</strong></div><small>Add cheese $0.75.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Mexican Burger</span><strong>$8.75</strong></div><small>Green chiles and cheese on grilled sourdough.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Children&#x27;s Menu">
+<h2>Children&#x27;s Menu</h2>
+<p class="menu-note">Ages 12 and under. Choice of one.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>1/4 Chicken with Fries</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Grilled Ham &amp; Cheese with Fries</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Gyros Plate with Fries</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Grilled Cheese with Fries</span><strong>$9.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chicken Tender with Fries</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>1/4 Lb. Hamburger with Fries</span><strong>$9.95</strong></div><small>Add cheese $0.50.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Children&#x27;s Menu">
+<h2>Children&#x27;s Breakfast</h2>
+<p class="menu-note">Ages 12 and under only.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Mickey Mouse Jr. Combo</span><strong>$9.95</strong></div><small>One egg, Mickey Mouse pancake and two strips of bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Little Donald</span><strong>$9.95</strong></div><small>Half waffle, one egg and two strips of bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Little Daisy</span><strong>$9.95</strong></div><small>French toast slice, one egg and two strips of bacon or sausage.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Senior Menu">
+<h2>Senior Breakfast</h2>
+<p class="menu-note">Ages 55 and older only.</p>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Sr. Uno - Omelette Combo</span><strong>$14.95</strong></div><small>Three eggs, choice of bacon, ham or sausage, cheese, choice of potatoes or fruit and bread or pancakes.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Sr. Dos - Eggs Combo</span><strong>$13.95</strong></div><small>Two eggs, bacon, sausage or ham, choice of potatoes or fruit and bread or pancakes.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Sr. Tres - Waffle Jr &amp; Eggs</span><strong>$12.95</strong></div><small>Half waffle, two eggs, two bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Sr. Cuatro - French Toast Jr &amp; Eggs</span><strong>$12.95</strong></div><small>One French toast slice, two eggs, two bacon or sausage.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Sr. Cinco - Pancake &amp; Eggs</span><strong>$12.95</strong></div><small>Pancake, two eggs, two bacon or sausage.</small></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Side Orders">
+<h2>Breakfast Sides</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Side of Ham</span><strong>$5.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Seasonal Fruit (Small)</span><strong>$3.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Seasonal Fruit (Large)</span><strong>$4.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>French Fries</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Tomato Slices</span><strong>$2.00</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Biscuits (2) with Homemade Gravy</span><strong>$9.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Gravy</span><strong>$2.00</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Toast or Biscuit or English Muffin</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Tortillas Flour or Corn</span><strong>$2.00</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Sour Cream</span><strong>$1.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Egg White Substitution</span><strong>$1.00</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Bacon (4 Strips)</span><strong>$5.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Single Egg</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Two Eggs</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Oatmeal</span><strong>$6.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Oatmeal with Fruit and Toast</span><strong>$10.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Oatmeal with Fruit or Toast</span><strong>$9.75</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Sausage (2 Patties or 2 Links)</span><strong>$5.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>English Muffin</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Beans</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Potatoes</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side of Avocado</span><strong>$3.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Side Rice</span><strong>$2.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Side Orders">
+<h2>Lunch Sides</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>French Fries</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Avocado</span><strong>$3.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Pita Bread</span><strong>$2.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Cottage Cheese</span><strong>$2.95</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Desserts">
+<h2>Desserts</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Carrot Cake</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Cheese Cake</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chocolate Cake</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Pie</span><strong>$4.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Dessert A La Mode</span><strong>$5.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Ice Cream (1 Scoop)</span><strong>$2.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Ice Cream (2 Scoops)</span><strong>$4.25</strong></div></li>
+</ul>
+</section>
+<section class="menu-section" data-category="Beverages">
+<h2>Beverages and Juices</h2>
+<ul class="menu-list">
+<li class="menu-item"><div class="menu-line"><span>Soft Drinks</span><strong>$3.50</strong></div><small>Coke, Diet Coke, Sprite, Dr. Pepper, root beer, orange Fanta, lemonade, raspberry.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Iced Tea</span><strong>$3.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Hot Chocolate</span><strong>$3.25</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Hot Tea</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Herbal Tea</span><strong>$3.50</strong></div><small>Apple, green tea, lemon, mint, orange. Extra tea bag $1.00.</small></li>
+<li class="menu-item"><div class="menu-line"><span>Regular Coffee</span><strong>$3.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Decaf Coffee</span><strong>$3.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Milk</span><strong>$2.95</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Chocolate Milk</span><strong>$3.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Apple Juice</span><strong>$3.50</strong></div></li>
+<li class="menu-item"><div class="menu-line"><span>Orange Juice</span><strong>$3.50</strong></div></li>
+</ul>
+</section>
+</div>
+<p>Beer and wine available; ask your waiter.</p>
+<a class="cta-btn" href="LemonGroveCafeMenu.pdf">Download the Full Menu (PDF)</a>
+</main>
         <footer>Lemon Grove Cafe, Lemon Grove,CA </footer>
-    </body>
+    <script src="all_js.js"></script>
+</body>
 </html>

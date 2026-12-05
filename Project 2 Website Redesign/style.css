@@ -1,4 +1,4 @@
-#photo-gallery {
+/* #photo-gallery {
     display:grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows:repeat(2,auto);
@@ -24,3 +24,2196 @@
    object-fit: cover;
    border-radius: 8px;
 }
+ */
+
+
+/* ==========================================
+   JAVASCRIPT INTERFACE STYLING
+   ========================================== */
+
+/* Smooth scrolling */
+
+
+/* ==================================================
+   LEMON GROVE CAFE
+   Main Stylesheet
+================================================== */
+
+
+/* ==================================================
+   1. GOOGLE FONTS
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* ==================================================
+   2. COLOR PALETTE AND VARIABLES
+================================================== */
+
+:root {
+    --yellow: #F4CE46;
+    --green: #456B43;
+    --cream: #FFF9EF;
+    --red: #B94A3D;
+    --orange: #E99A42;
+    --dark: #302820;
+    --white: #FFFFFF;
+
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+
+    --heading-font: 'Playfair Display', Georgia, serif;
+    --body-font: 'Poppins', sans-serif;
+
+    --transition: 0.3s ease;
+}
+
+
+/* ==================================================
+   3. GLOBAL STYLING
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: var(--body-font);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading-font);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--green);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--red);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+
+/* ==================================================
+   4. HEADER AND NAVIGATION
+================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    padding: 18px 6%;
+
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+#logo {
+    font-family: var(--heading-font);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+#logo:hover {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+
+    color: var(--dark);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.nav-btn:hover {
+    background-color: var(--yellow);
+    color: var(--dark);
+    transform: translateY(-3px);
+}
+
+/* Current active page */
+
+.nav-btn.disable,
+.nav-btn[aria-current="page"] {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+.nav-btn.disable:hover,
+.nav-btn[aria-current="page"]:hover {
+    background-color: var(--green);
+    transform: none;
+}
+
+
+/* ==================================================
+   5. MOBILE HAMBURGER MENU
+================================================== */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--green);
+    font-size: 28px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.menu-toggle:hover {
+    color: var(--red);
+}
+
+
+/* ==================================================
+   6. COLORED STRIPES
+================================================== */
+
+#stripes {
+    display: flex;
+    width: 100%;
+    height: 6px;
+}
+
+.stripe {
+    flex: 1;
+}
+
+.red {
+    background-color: var(--red);
+}
+
+.yellow {
+    background-color: var(--yellow);
+}
+
+.orange {
+    background-color: var(--orange);
+}
+
+.green {
+    background-color: var(--green);
+}
+
+
+/* ==================================================
+   7. HOMEPAGE HERO SECTION
+================================================== */
+
+#hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+
+    gap: 40px;
+    padding: 80px 8%;
+    min-height: 480px;
+
+    background: linear-gradient(
+        135deg,
+        var(--cream),
+        #FCE9B5
+    );
+}
+
+#hero-text {
+    max-width: 650px;
+}
+
+#hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--dark);
+    margin: 0 0 20px;
+}
+
+#hero-text p {
+    max-width: 550px;
+    font-size: 1.1rem;
+    color: #62574B;
+    line-height: 1.8;
+}
+
+#sun {
+    min-height: 350px;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.8)
+        ),
+        url("ChickenFriedSteakAndEggs.jpg")
+        center / cover no-repeat;
+
+    background-color: var(--green);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 30px;
+    color: var(--white);
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+#sun:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+#sun h3 {
+    font-size: 1.8rem;
+    margin: 0 0 5px;
+}
+
+#sun p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Hide duplicate breakfast promotion */
+
+#circle {
+    display: none;
+}
+
+
+/* ==================================================
+   8. CALL-TO-ACTION BUTTONS
+================================================== */
+
+#cta-div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 13px 24px;
+
+    background-color: var(--green);
+    color: var(--white);
+
+    border: 2px solid var(--green);
+    border-radius: 8px;
+
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.cta-btn:hover {
+    background-color: var(--dark);
+    border-color: var(--dark);
+    color: var(--white);
+
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.cta-btn:active {
+    transform: translateY(0);
+}
+
+.cta-outline {
+    background-color: transparent;
+    color: var(--green);
+}
+
+.cta-outline:hover {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+
+/* ==================================================
+   9. GENERAL PAGE SECTIONS
+================================================== */
+
+.card-sec,
+.page-sec,
+.about-sec {
+    max-width: 1200px;
+    width: 90%;
+    margin: 40px auto;
+}
+
+.page-sec > h1,
+.about-sec > h1 {
+    text-align: center;
+    color: var(--green);
+}
+
+.page-sec > p {
+    text-align: center;
+    color: #62574B;
+}
+
+.card-sec > p {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.card-sec > p a {
+    font-weight: 600;
+}
+
+
+/* ==================================================
+   10. HOMEPAGE CUISINE CARDS
+================================================== */
+
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--hover-shadow);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h3 {
+    font-size: 1.6rem;
+    color: var(--green);
+    margin: 15px 0 10px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #62574B;
+}
+
+.card a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.red-top {
+    border-top: 5px solid var(--red);
+}
+
+.yellow-top {
+    border-top: 5px solid var(--yellow);
+}
+
+.orange-top {
+    border-top: 5px solid var(--orange);
+}
+
+.green-top {
+    border-top: 5px solid var(--green);
+}
+
+
+/* ==================================================
+   11. MENU PAGE - SPECIALS
+================================================== */
+
+#special {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.special,
+.break-special {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.special {
+    border-top: 5px solid var(--red);
+}
+
+.break-special {
+    border-top: 5px solid var(--yellow);
+}
+
+.special:hover,
+.break-special:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.special h3,
+.break-special h3 {
+    font-size: 1.7rem;
+    color: var(--green);
+    margin-top: 10px;
+}
+
+.price {
+    display: inline-block;
+    background-color: var(--yellow);
+    color: var(--dark);
+
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    padding: 5px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.special ul,
+.break-special ul {
+    padding-left: 22px;
+    margin: 15px 0;
+}
+
+.special li,
+.break-special li {
+    padding: 7px 0;
+}
+
+
+/* ==================================================
+   12. MENU PAGE - CUISINE CATEGORIES
+================================================== */
+
+.m-card,
+.g-card,
+.a-card,
+.menu-item {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.m-card {
+    border-top: 5px solid var(--red);
+}
+
+.g-card {
+    border-top: 5px solid var(--yellow);
+}
+
+.a-card {
+    border-top: 5px solid var(--orange);
+}
+
+.m-card:hover,
+.g-card:hover,
+.a-card:hover,
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.m-card h3,
+.g-card h3,
+.a-card h3,
+.menu-item h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.m-card ul,
+.g-card ul,
+.a-card ul,
+.menu-item ul {
+    padding-left: 20px;
+}
+
+.m-card li,
+.g-card li,
+.a-card li,
+.menu-item li {
+    padding: 10px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.m-card li:last-child,
+.g-card li:last-child,
+.a-card li:last-child,
+.menu-item li:last-child {
+    border-bottom: none;
+}
+
+/* Full menu PDF button */
+
+.page-sec > .cta-btn {
+    display: table;
+    margin: 35px auto;
+}
+
+
+/* ==================================================
+   13. INTERACTIVE MENU FILTERS
+================================================== */
+
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.filter-btn {
+    background-color: var(--white);
+    color: var(--green);
+
+    border: 1px solid var(--green);
+    border-radius: 25px;
+
+    padding: 10px 20px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.filter-btn:hover {
+    background-color: var(--green);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.filter-btn.active {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+/* Expand a single filtered menu card */
+
+#special:has(> .menu-item:not([hidden]):only-child),
+.card-row:has(> .menu-item:not([hidden]):only-child) {
+    grid-template-columns: 1fr;
+}
+
+.menu-item:not([hidden]):only-of-type {
+    min-width: 0;
+}
+
+
+/* ==================================================
+   14. PHOTO GALLERY
+================================================== */
+
+#photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: var(--white);
+    padding: 15px;
+    border-radius: 12px;
+
+    text-align: center;
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--hover-shadow);
+}
+
+.photo-card h3 {
+    color: var(--green);
+    margin: 0 0 15px;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    border-radius: 8px;
+    cursor: zoom-in;
+
+    transition:
+        filter var(--transition),
+        transform var(--transition);
+}
+
+.photo-card img:hover {
+    filter: brightness(0.85);
+    transform: scale(1.02);
+}
+
+
+/* ==================================================
+   15. PHOTO GALLERY LIGHTBOX
+================================================== */
+
+#lightbox {
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+
+    padding: 25px;
+    border: none;
+    border-radius: 15px;
+
+    background-color: #191919;
+    color: var(--white);
+
+    text-align: center;
+    overflow-y: auto;
+}
+
+#lightbox[open] {
+    animation: lightbox-open 0.3s ease;
+}
+
+#lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+#lightbox-img {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#lightbox-caption {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+#close-lightbox {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+
+    background: none;
+    border: none;
+    color: var(--white);
+
+    font-size: 32px;
+    cursor: pointer;
+
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+#close-lightbox:hover {
+    color: var(--yellow);
+    transform: scale(1.15);
+}
+
+.lightbox-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.lightbox-controls button {
+    background-color: var(--yellow);
+    color: var(--dark);
+
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+.lightbox-controls button:hover {
+    background-color: var(--orange);
+    transform: translateY(-3px);
+}
+
+@keyframes lightbox-open {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==================================================
+   16. ABOUT US PAGE
+================================================== */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.about-layout img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.about-text {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    color: var(--green);
+    margin-top: 0;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #62574B;
+}
+
+.about-text .cta-btn {
+    margin-top: 15px;
+}
+
+.about-card {
+    background-color: var(--white);
+    margin-top: 40px;
+    padding: 30px;
+
+    border-radius: 12px;
+    border-top: 5px solid var(--yellow);
+
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.about-card h2,
+.about-card h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.about-card > ul {
+    list-style: none;
+    padding: 0;
+}
+
+.about-card > ul li {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background-color: var(--cream);
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+.about-card > ul li:hover {
+    background-color: var(--yellow);
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   17. CONTACT PAGE
+================================================== */
+
+.page-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+
+    background-color: var(--white);
+    padding: 30px;
+
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.page-text,
+.page-img {
+    min-width: 0;
+}
+
+.page-text > p {
+    font-size: 1.05rem;
+}
+
+#contact-info {
+    margin-top: 30px;
+}
+
+#contact-info h3 {
+    color: var(--green);
+    margin-top: 25px;
+    margin-bottom: 5px;
+}
+
+#contact-info p {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+#contact-info a {
+    color: var(--green);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+#contact-info a:hover {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.page-img h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.page-img iframe {
+    display: block;
+    width: 100%;
+    min-height: 350px;
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.page-img img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+
+/* ==================================================
+   18. OPEN / CLOSED BUSINESS STATUS
+================================================== */
+
+#business-status {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+#business-status:empty {
+    display: none;
+}
+
+.status-open {
+    background-color: #E2F2E4;
+    color: #246B35;
+}
+
+.status-closed {
+    background-color: #FCE4E4;
+    color: #A52D2D;
+}
+
+
+/* ==================================================
+   19. OPTIONAL CONTACT FORM
+================================================== */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: var(--white);
+    padding: 30px;
+    margin-top: 30px;
+
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: var(--green);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 12px 15px;
+
+    background-color: var(--cream);
+    color: var(--dark);
+
+    border: 1px solid #D8D3CA;
+    border-radius: 6px;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(69, 107, 67, 0.15);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: flex-start;
+}
+
+
+/* ==================================================
+   20. SCROLL REVEAL ANIMATIONS
+================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card.reveal.visible:hover {
+    transform: translateY(-8px);
+}
+
+.photo-card.reveal.visible:hover {
+    transform: translateY(-6px);
+}
+
+
+/* ==================================================
+   21. BACK-TO-TOP BUTTON
+================================================== */
+
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+#back-to-top:hover {
+    background-color: var(--dark);
+    transform: translateY(-5px);
+}
+
+
+/* ==================================================
+   22. FOOTER
+================================================== */
+
+/* Supports both the original and redesigned footer */
+
+footer {
+    background-color: var(--dark);
+    color: var(--cream);
+    padding: 25px 6%;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+.site-footer {
+    background-color: var(--dark);
+    color: var(--cream);
+    padding: 45px 6% 20px;
+    margin-top: 50px;
+    text-align: left;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.site-footer h3 {
+    color: var(--yellow);
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.site-footer a {
+    display: block;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+.site-footer a:hover {
+    color: var(--yellow);
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    padding-top: 20px;
+    margin-top: 30px;
+
+    font-size: 0.85rem;
+}
+
+
+/* ==================================================
+   23. TABLET RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 1024px) {
+
+    header {
+        padding: 15px 4%;
+    }
+
+    #logo {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    .nav-btn {
+        padding: 8px 12px;
+    }
+
+    #hero {
+        padding: 60px 5%;
+        gap: 25px;
+    }
+
+    .card-row {
+        gap: 15px;
+    }
+
+    .page-card {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    #photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==================================================
+   24. MOBILE RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 768px) {
+
+    /* Header and navigation */
+
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    #logo {
+        font-size: 1.4rem;
+    }
+
+    nav {
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    /* Only collapse navigation if a menu button exists */
+
+    header:has(.menu-toggle) .menu-toggle {
+        display: block;
+    }
+
+    header:has(.menu-toggle) nav {
+        display: none;
+    }
+
+    header:has(.menu-toggle) nav.open {
+        display: flex;
+    }
+
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .nav-btn:hover {
+        transform: none;
+    }
+
+
+    /* Homepage */
+
+    #hero {
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+        gap: 30px;
+        text-align: center;
+    }
+
+    #hero-text {
+        max-width: 100%;
+    }
+
+    #hero-text h1 {
+        font-size: 2.6rem;
+    }
+
+    #hero-text p {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+
+    #sun {
+        min-height: 280px;
+        text-align: left;
+    }
+
+    #cta-div {
+        justify-content: center;
+    }
+
+
+    /* General sections */
+
+    .card-sec,
+    .page-sec,
+    .about-sec {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+
+    /* Cuisine cards */
+
+    .card-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+
+    /* Menu page */
+
+    #special {
+        grid-template-columns: 1fr;
+    }
+
+    .special,
+    .break-special,
+    .menu-item {
+        padding: 20px;
+    }
+
+    .menu-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+
+    /* About page */
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-text {
+        padding: 20px;
+    }
+
+    .about-card {
+        padding: 20px;
+    }
+
+
+    /* Contact page */
+
+    .page-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .page-img iframe {
+        min-height: 300px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+}
+
+
+/* ==================================================
+   25. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 550px) {
+
+    body {
+        font-size: 0.9rem;
+    }
+
+    #logo {
+        font-size: 1.3rem;
+    }
+
+    #hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    #hero {
+        padding: 35px 5%;
+    }
+
+    #sun {
+        min-height: 250px;
+        padding: 20px;
+    }
+
+    #sun h3 {
+        font-size: 1.5rem;
+    }
+
+    #cta-div {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #cta-div .cta-btn {
+        width: 100%;
+    }
+
+    .cta-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    #photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .photo-card {
+        padding: 12px;
+    }
+
+    #lightbox {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .lightbox-controls button {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .site-footer {
+        padding: 30px 5% 20px;
+    }
+
+    .site-footer a:hover {
+        transform: none;
+    }
+
+    #back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+}
+
+
+/* ==================================================
+   26. ACCESSIBILITY - REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ==================================================
+   27. PRINT STYLING
+================================================== */
+
+@media print {
+
+    header,
+    footer,
+    #stripes,
+    #back-to-top,
+    .menu-filters,
+    .cta-btn,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .page-sec,
+    .about-sec,
+    .card-sec {
+        width: 100%;
+        margin: 0;
+    }
+
+    .card,
+    .menu-item,
+    .special,
+    .break-special,
+    .photo-card,
+    .page-card {
+        box-shadow: none;
+        border: 1px solid #CCCCCC;
+        break-inside: avoid;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   CONTACT PAGE - GOOGLE MAPS
+   ========================================== */
+
+.page-img {
+    width: 100%;
+    min-width: 0;
+}
+
+.page-img h3 {
+    margin-bottom: 15px;
+}
+
+/* Google Maps styling */
+
+.page-img iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Get Directions button */
+
+.directions-btn {
+    display: block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background-color: #285b36;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.directions-btn:hover {
+    background-color: #39794a;
+    transform: translateY(-3px);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+    .page-card {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .page-img iframe {
+        height: 280px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .directions-btn {
+        transition: none;
+    }
+
+    .directions-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =====================================================
+   ABOUT US PAGE
+   ===================================================== */
+
+.about-sec {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+    color: #333333;
+}
+
+.about-sec h2 {
+    color: #285b36;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-sec p {
+    line-height: 1.8;
+}
+
+.about-sec section {
+    margin-bottom: 55px;
+}
+
+
+/* PAGE INTRODUCTION */
+
+.about-intro {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.about-intro h1 {
+    font-size: 42px;
+    color: #285b36;
+    margin-bottom: 10px;
+}
+
+.about-tagline {
+    font-size: 18px;
+    font-style: italic;
+    color: #666666;
+}
+
+.section-description {
+    text-align: center;
+    color: #666666;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   OUR STORY
+   ===================================================== */
+
+.story-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.story-text p {
+    margin-bottom: 15px;
+}
+
+.story-text .cta-btn {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.story-image img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================================
+   THREE KITCHENS
+   ===================================================== */
+
+.cuisine-section h2 {
+    text-align: center;
+}
+
+.cuisine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cuisine-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.cuisine-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.mexican-card {
+    border-top: 5px solid #b63d32;
+}
+
+.greek-card {
+    border-top: 5px solid #e5bd41;
+}
+
+.american-card {
+    border-top: 5px solid #e48c36;
+}
+
+.cuisine-label {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666666;
+}
+
+.cuisine-card h3 {
+    font-size: 23px;
+    color: #285b36;
+    margin: 10px 0;
+}
+
+.cuisine-card a {
+    color: #285b36;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cuisine-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   CUSTOMER FAVORITES
+   ===================================================== */
+
+.favorites-section h2 {
+    text-align: center;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.favorite-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.favorite-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.favorite-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.food-category {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666666;
+}
+
+.favorite-content h3 {
+    font-size: 21px;
+    color: #285b36;
+    margin: 10px 0;
+}
+
+.favorite-content p {
+    font-size: 15px;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+.favorite-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.favorite-price {
+    color: #285b36;
+    font-size: 22px;
+}
+
+.favorite-bottom a {
+    color: #285b36;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.favorite-bottom a:hover {
+    text-decoration: underline;
+}
+
+.about-price-note {
+    font-size: 13px;
+    color: #666666;
+    text-align: center;
+}
+
+
+/* =====================================================
+   OUR COMMITMENT
+   ===================================================== */
+
+.commitment-section {
+    background-color: #eaf0e6;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.commitment-section > p {
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+.commitment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.commitment-card {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+
+    transition: transform 0.3s ease;
+}
+
+.commitment-card:hover {
+    transform: translateY(-5px);
+}
+
+.commitment-card h3 {
+    color: #285b36;
+    margin-bottom: 10px;
+}
+
+.commitment-card p {
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   VISIT US
+   ===================================================== */
+
+.visit-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.visit-image img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.visit-text h3 {
+    color: #285b36;
+    margin-top: 25px;
+}
+
+.visit-text a {
+    color: #285b36;
+}
+
+.about-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+
+/* ABOUT PAGE BUTTONS */
+
+.about-sec .cta-btn {
+    display: inline-block;
+    background-color: #285b36;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.about-sec .cta-btn:hover {
+    background-color: #39794a;
+    transform: translateY(-3px);
+}
+
+
+/* REVIEW BUTTONS */
+
+.review-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.review-links a {
+    display: inline-block;
+    padding: 10px 15px;
+    border: 1px solid #285b36;
+    border-radius: 6px;
+    color: #285b36;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.review-links a:hover {
+    background-color: #285b36;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .story-section,
+    .visit-section {
+        grid-template-columns: 1fr;
+    }
+
+    .cuisine-grid,
+    .favorites-grid,
+    .commitment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-image img,
+    .visit-image img {
+        height: 350px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .about-sec {
+        padding: 25px 15px;
+    }
+
+    .about-intro h1 {
+        font-size: 32px;
+    }
+
+    .about-sec h2 {
+        font-size: 24px;
+    }
+
+    .about-tagline {
+        font-size: 16px;
+    }
+
+    .cuisine-grid,
+    .favorites-grid,
+    .commitment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image img,
+    .visit-image img {
+        height: 250px;
+    }
+
+    .favorite-card img {
+        height: 220px;
+    }
+
+    .commitment-section {
+        padding: 20px;
+    }
+
+    .about-buttons,
+    .review-links {
+        flex-direction: column;
+    }
+
+    .about-buttons a,
+    .review-links a {
+        text-align: center;
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY - REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cuisine-card,
+    .favorite-card,
+    .commitment-card,
+    .about-sec .cta-btn,
+    .review-links a {
+        transition: none;
+    }
+
+    .cuisine-card:hover,
+    .favorite-card:hover,
+    .commitment-card:hover,
+    .about-sec .cta-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+
+/* ==================================================
+   END OF STYLESHEET
+================================================== */
