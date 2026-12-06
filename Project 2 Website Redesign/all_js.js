@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupGallery();
     setupMenu();
     setupHours();
+    setupRequestForms();
     addDisclaimer();
 });
 
@@ -564,7 +565,267 @@ function setupHours() {
 
 
 /* =====================================================
-   6. ACADEMIC PROJECT DISCLAIMER
+   6. RESERVATION AND PICKUP REQUESTS
+   Prepare a text message for the restaurant to confirm
+   ===================================================== */
+
+function setupRequestForms() {
+
+    const forms = document.querySelectorAll("[data-request-form]");
+
+    if (!forms.length) return;
+
+    const pickupCart = setupPickupMenu();
+
+    // Prevent selecting a date or time in the past.
+    const now = new Date();
+    const localNow = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    forms.forEach(form => {
+
+        const dateTime = form.querySelector('[name="datetime"]');
+
+        if (dateTime) dateTime.min = localNow;
+
+        form.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            if (!form.reportValidity()) return;
+
+            const values = new FormData(form);
+            const type = form.dataset.requestForm;
+            const scheduled = new Date(values.get("datetime"));
+            const when = new Intl.DateTimeFormat("en-US", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            }).format(scheduled);
+
+            let message;
+
+            if (type === "reservation") {
+                message = [
+                    "Hi Lemon Grove Cafe, I'd like to request a reservation.",
+                    `Seating: ${values.get("seating")}`,
+                    `Party size: ${values.get("partySize")}`,
+                    `Date and time: ${when}`,
+                    values.get("occasion")
+                        ? `Special occasion: ${values.get("occasion")}`
+                        : ""
+                ].filter(Boolean).join("\n");
+            } else {
+                message = [
+                    "Hi Lemon Grove Cafe, I'd like to request a pickup order.",
+                    `Name: ${values.get("customerName")}`,
+                    `Pickup date and time: ${when}`,
+                    "Order:",
+                    ...pickupCart.map(item => `${item.quantity} x ${item.name}`)
+                ].join("\n");
+
+                if (!pickupCart.length) {
+                    const status = form.querySelector(".form-status");
+                    if (status) status.textContent = "Add at least one dish to your order before sending.";
+                    form.querySelector('[name="menuSearch"]')?.focus();
+                    return;
+                }
+            }
+
+            const status = form.querySelector(".form-status");
+
+            if (status) {
+                status.textContent =
+                    "Opening a text message to the cafe. Please send it, then wait for confirmation.";
+            }
+
+            // No booking or checkout backend is connected; the customer
+            // reviews and sends this request from their messaging app.
+            window.location.href =
+                `sms:+16196441031?body=${encodeURIComponent(message)}`;
+        });
+    });
+}
+
+
+function setupPickupMenu() {
+
+    const form = document.querySelector('[data-request-form="pickup"]');
+
+    if (!form) return [];
+
+    const categorySelect = form.querySelector('[name="menuCategory"]');
+    const searchInput = form.querySelector('[name="menuSearch"]');
+    const results = form.querySelector(".dish-results");
+    const resultsStatus = form.querySelector(".dish-results-status");
+    const cartList = form.querySelector(".pickup-cart-items");
+    const cart = [];
+
+    // Used if the site is opened directly from disk and the browser blocks fetch.
+    const fallbackDishes = [
+        ["Breakfast", "Chorizo Omelette", "$16.95"],
+        ["Breakfast", "Greek Omelette", "$16.95"],
+        ["Breakfast", "Huevos Rancheros", "$13.25"],
+        ["Breakfast", "Breakfast Burrito", "$9.95"],
+        ["Breakfast", "Waffle Special", "$14.95"],
+        ["Appetizers", "Beef Nachos Supreme", "$9.95"],
+        ["Appetizers", "Greek Combo Appetizer", "$13.25"],
+        ["Appetizers", "Hummus and Pita", "$10.95"],
+        ["Soups & Salads", "Greek Salad", "$15.75"],
+        ["Soups & Salads", "Chicken Caesar Salad", "$16.75"],
+        ["Greek Delights", "Chicken Souvlaki", "$17.95"],
+        ["Greek Delights", "Gyro Plate", "$17.25"],
+        ["Greek Delights", "Falafel Plate", "$16.25"],
+        ["Mexican Food", "Carne Asada Tacos (3)", "$11.25"],
+        ["Mexican Food", "Carne Asada Burrito", "$11.95"],
+        ["Mexican Food", "Chicken Fajitas Plate", "$17.95"],
+        ["American Food", "Country Fried Steak Entree", "$17.95"],
+        ["American Food", "The Ultimate Club Sandwich", "$10.75"],
+        ["American Food", "1/3 Bacon Cheese Burger", "$9.95"],
+        ["Children's Menu", "Chicken Tender with Fries", "$9.95"],
+        ["Children's Menu", "Grilled Cheese with Fries", "$9.25"],
+        ["Senior Menu", "Sr. Dos - Eggs Combo", "$13.95"],
+        ["Side Orders", "French Fries", "$4.25"],
+        ["Desserts", "Cheese Cake", "$4.25"],
+        ["Beverages", "Regular Coffee", "$3.50"]
+    ].map(([category, name, price]) => ({ category, name, price }));
+
+    let dishes = fallbackDishes;
+
+    function renderCategories() {
+
+        const selected = categorySelect.value;
+        const categories = [...new Set(dishes.map(dish => dish.category))];
+
+        categorySelect.replaceChildren(
+            new Option("All categories", "all"),
+            ...categories.map(name => new Option(name, name))
+        );
+
+        categorySelect.value = categories.includes(selected)
+            ? selected
+            : "all";
+    }
+
+    function renderResults() {
+
+        const query = searchInput.value.trim().toLowerCase();
+        const category = categorySelect.value;
+        const matches = dishes.filter(dish =>
+            (category === "all" || dish.category === category) &&
+            `${dish.name} ${dish.category}`.toLowerCase().includes(query)
+        ).slice(0, 40);
+
+        results.replaceChildren();
+
+        matches.forEach(dish => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "dish-result";
+
+            const name = document.createElement("span");
+            name.textContent = dish.name;
+
+            const details = document.createElement("small");
+            details.textContent = `${dish.category} · ${dish.price}`;
+
+            button.append(name, details);
+            button.addEventListener("click", () => addDish(dish));
+            results.append(button);
+        });
+
+        resultsStatus.textContent = matches.length
+            ? `${matches.length} dish${matches.length === 1 ? "" : "es"} available. Select a dish to add it.`
+            : "No matching dishes. Try another search or category.";
+    }
+
+    function renderCart() {
+
+        cartList.replaceChildren();
+
+        cart.forEach((item, index) => {
+            const row = document.createElement("li");
+            const label = document.createElement("span");
+            label.textContent = `${item.quantity} × ${item.name}`;
+
+            const controls = document.createElement("div");
+            controls.className = "cart-controls";
+
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.textContent = "+";
+            addButton.setAttribute("aria-label", `Add one ${item.name}`);
+            addButton.addEventListener("click", () => {
+                item.quantity++;
+                renderCart();
+            });
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.textContent = "−";
+            removeButton.setAttribute("aria-label", `Remove one ${item.name}`);
+            removeButton.addEventListener("click", () => {
+                item.quantity--;
+                if (item.quantity <= 0) cart.splice(index, 1);
+                renderCart();
+            });
+
+            controls.append(addButton, removeButton);
+            row.append(label, controls);
+            cartList.append(row);
+        });
+    }
+
+    function addDish(dish) {
+
+        const existing = cart.find(item => item.name === dish.name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({ ...dish, quantity: 1 });
+        }
+
+        renderCart();
+    }
+
+    categorySelect.addEventListener("change", renderResults);
+    searchInput.addEventListener("input", renderResults);
+    renderCategories();
+    renderResults();
+
+    // Reuse menu.html as the source of truth for all dish names and categories.
+    fetch("menu.html")
+        .then(response => {
+            if (!response.ok) throw new Error("Menu could not be loaded");
+            return response.text();
+        })
+        .then(markup => {
+            const menuDocument = new DOMParser().parseFromString(markup, "text/html");
+            const menuSections = [...menuDocument.querySelectorAll(".menu-section")];
+            const menuDishes = menuSections.flatMap(section =>
+                [...section.querySelectorAll(".menu-item")].map(item => ({
+                    category: section.dataset.category || "Menu",
+                    name: item.querySelector(".menu-line span")?.textContent.trim(),
+                    price: item.querySelector(".menu-line strong")?.textContent.trim() || ""
+                })).filter(dish => dish.name)
+            );
+
+            if (menuDishes.length) dishes = menuDishes;
+            renderCategories();
+            renderResults();
+        })
+        .catch(() => {
+            resultsStatus.textContent =
+                "Showing popular dishes. Browse the full menu for all options.";
+        });
+
+    return cart;
+}
+
+
+/* =====================================================
+   7. ACADEMIC PROJECT DISCLAIMER
    Clarifies that this is an unofficial website
    ===================================================== */
 
