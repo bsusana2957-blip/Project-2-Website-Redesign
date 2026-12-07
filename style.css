@@ -1709,6 +1709,16 @@ footer p {
         text-decoration: underline;
     }
 
+    footer .footer-disclaimer {
+        max-width: 1200px;
+        margin: 25px auto 0;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.75rem;
+        text-align: center;
+    }
+
     /* Mobile layout */
     @media (max-width: 700px) {
         footer > div {
